@@ -34,6 +34,7 @@ button{font-family:inherit}
 .num{font-size:30px;font-weight:600;line-height:1;color:#5a3a12;font-variant-numeric:tabular-nums}
 .lab{margin-top:5px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#6b4a14}
 .item{padding:18px 0;border-bottom:1px solid #dcc58d;font-size:24px;font-weight:600;color:#5a3a12}
+.pill{position:absolute;bottom:48px;height:44px;border:none;border-radius:22px;background:#7a4e12;color:#fdf6e6;cursor:pointer;font-size:17px;font-weight:600;letter-spacing:.04em;-webkit-tap-highlight-color:transparent}
 @media (prefers-reduced-motion: reduce){.seal,.cardwrap,.fade{animation:none !important}}
 </style>
 </head>
@@ -57,6 +58,20 @@ button{font-family:inherit}
 </div>
 </div>
 <button id="closeMenu" class="lbtn">Retour à l'invitation</button>
+</div>
+
+<div id="seat" class="screen paper fade hidden">
+<div class="cardwrap" style="position:absolute;left:28px;top:44px;width:334px;height:700px;box-sizing:border-box;border-radius:10px;border:2px solid #c9a24e;padding:8px">
+<div style="width:100%;height:100%;box-sizing:border-box;border-radius:6px;border:1px solid #d8bb77;background:linear-gradient(180deg,#fbf3dc 0%,#f6e8bf 100%);display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px 8px 0">
+<div style="font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:#6b4a14">Plan de salle</div>
+<h1 style="margin:2px 0 0;font-family:'Great Vibes',cursive;font-weight:400;font-size:46px;line-height:1.1;color:#7a4e12">Votre place</h1>
+<div id="guest" style="font-size:17px;font-style:italic;color:#6b4a14;min-height:22px"></div>
+<svg id="seatSvg" viewBox="0 0 300 440" width="300" height="440" role="img" aria-label="Plan de la salle" style="margin-top:4px"></svg>
+<div id="seatCap" style="margin-top:4px;font-size:22px;font-weight:600;color:#5a3a12"></div>
+<button id="seatToggle" style="margin-top:8px;width:210px;height:44px;border:none;border-radius:22px;background:#7a4e12;color:#fdf6e6;cursor:pointer;font-size:17px;font-weight:600;letter-spacing:.04em">Voir ma chaise</button>
+</div>
+</div>
+<button id="closeSeat" class="lbtn">Retour à l'invitation</button>
 </div>
 
 <div id="env" class="screen">
@@ -118,7 +133,8 @@ button{font-family:inherit}
 </svg>
 </div>
 </div>
-<button id="openMenu" style="position:absolute;left:95px;bottom:48px;width:200px;height:44px;border:none;border-radius:22px;background:#7a4e12;color:#fdf6e6;cursor:pointer;font-size:17px;font-weight:600;letter-spacing:.08em">Découvrir le menu</button>
+<button id="openMenu" class="pill" style="left:30px;width:162px">Le menu</button>
+<button id="openSeat" class="pill" style="left:198px;width:162px">Ma place à table</button>
 <button id="replay" class="lbtn" style="width:200px">Revoir l'enveloppe</button>
 </div>
 
@@ -134,9 +150,9 @@ button{font-family:inherit}
   fit();
   window.addEventListener('resize',fit);
 
-  var env=document.getElementById('env'),card=document.getElementById('card'),menu=document.getElementById('menu');
+  var env=document.getElementById('env'),card=document.getElementById('card'),menu=document.getElementById('menu'),seat=document.getElementById('seat');
   function show(which){
-    [env,card,menu].forEach(function(el){ el.classList.toggle('hidden',el!==which); });
+    [env,card,menu,seat].forEach(function(el){ el.classList.toggle('hidden',el!==which); });
   }
   var busy=false;
   document.getElementById('seal').addEventListener('click',function(){
@@ -146,6 +162,55 @@ button{font-family:inherit}
     env.classList.add('opening');
     setTimeout(function(){busy=false;show(card);},1400);
   });
+  /* Plan de salle : ?table=5&chaise=4&places=8&nom=Awa */
+  var P=new URLSearchParams(location.search);
+  var T=Math.min(12,Math.max(1,parseInt(P.get('table'),10)||5));
+  var N=Math.min(12,Math.max(2,parseInt(P.get('places'),10)||8));
+  var C=Math.min(N,Math.max(1,parseInt(P.get('chaise'),10)||4));
+  var nom=(P.get('nom')||'').slice(0,40);
+  document.getElementById('guest').textContent=nom?('Bienvenue, '+nom):'';
+  var svg=document.getElementById('seatSvg'),cap=document.getElementById('seatCap'),tog=document.getElementById('seatToggle');
+  var view='plan';
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var F='font-family="\'Cormorant Garamond\',Georgia,serif"';
+  function drawPlan(){
+    var s='<rect x="4" y="4" width="292" height="432" rx="12" fill="#fffaf0" stroke="#c9a24e" stroke-width="2"/>';
+    s+='<rect x="70" y="18" width="160" height="32" rx="8" fill="#e8d29a" stroke="#c9a24e"/><text x="150" y="40" text-anchor="middle" font-size="15" font-weight="600" fill="#5a3a12" '+F+'>Table d\'honneur</text>';
+    s+='<rect x="14" y="100" width="28" height="220" rx="6" fill="#dfe5c4" stroke="#86a068"/><text transform="translate(33 210) rotate(-90)" text-anchor="middle" font-size="15" font-weight="600" fill="#3f5a2a" '+F+'>Buffet</text>';
+    var xs=[105,175,245];
+    for(var i=0;i<12;i++){
+      var cx=xs[i%3],cy=100+Math.floor(i/3)*78,n=i+1,on=n===T;
+      if(on){
+        s+='<circle cx="'+cx+'" cy="'+cy+'" r="24" fill="none" stroke="#a5222d" stroke-width="2">'+(reduce?'':'<animate attributeName="r" values="24;36;24" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0;1" dur="2s" repeatCount="indefinite"/>')+'</circle>';
+      }
+      s+='<circle cx="'+cx+'" cy="'+cy+'" r="24" fill="'+(on?'#7a4e12':'#fbf3dc')+'" stroke="#c9a24e" stroke-width="2"/>';
+      s+='<text x="'+cx+'" y="'+(cy+6)+'" text-anchor="middle" font-size="18" font-weight="600" fill="'+(on?'#fdf6e6':'#5a3a12')+'" '+F+'>'+n+'</text>';
+      if(on) s+='<text x="'+cx+'" y="'+(cy+42)+'" text-anchor="middle" font-size="13" font-weight="600" fill="#a5222d" '+F+'>Vous êtes ici</text>';
+    }
+    s+='<rect x="118" y="432" width="64" height="8" fill="#f6e8bf"/><path d="M150 408 v-18 m-7 7 l7 -7 l7 7" fill="none" stroke="#6b4a14" stroke-width="2"/><text x="150" y="426" text-anchor="middle" font-size="14" font-weight="600" fill="#6b4a14" '+F+'>Entrée</text>';
+    svg.innerHTML=s; cap.textContent='Table '+T; tog.textContent='Voir ma chaise';
+  }
+  function drawTable(){
+    var cx=150,cy=215,R=100;
+    var s='<circle cx="'+cx+'" cy="'+cy+'" r="62" fill="#fbf3dc" stroke="#c9a24e" stroke-width="3"/>';
+    s+='<text x="150" y="205" text-anchor="middle" font-size="18" fill="#6b4a14" '+F+'>Table</text><text x="150" y="245" text-anchor="middle" font-size="42" font-weight="600" fill="#5a3a12" '+F+'>'+T+'</text>';
+    for(var i=0;i<N;i++){
+      var a=(-90+i*360/N)*Math.PI/180,x=cx+R*Math.cos(a),y=cy+R*Math.sin(a),n=i+1,on=n===C;
+      s+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(on?25:20)+'" fill="'+(on?'#a5222d':'#fffaf0')+'" stroke="'+(on?'#6f1019':'#c9a24e')+'" stroke-width="2"/>';
+      s+='<text x="'+x.toFixed(1)+'" y="'+(y+6).toFixed(1)+'" text-anchor="middle" font-size="18" font-weight="600" fill="'+(on?'#fdf6e6':'#5a3a12')+'" '+F+'>'+n+'</text>';
+      if(on){
+        var lx=Math.min(268,Math.max(32,cx+(R+44)*Math.cos(a))),ly=cy+(R+44)*Math.sin(a)+5;
+        s+='<text x="'+lx.toFixed(1)+'" y="'+ly.toFixed(1)+'" text-anchor="middle" font-size="16" font-weight="600" fill="#a5222d" '+F+'>Vous</text>';
+      }
+    }
+    svg.innerHTML=s; cap.textContent='Chaise '+C+' · Table '+T; tog.textContent='Voir le plan de salle';
+  }
+  function render(){ if(view==='plan')drawPlan(); else drawTable(); }
+  tog.addEventListener('click',function(){view=view==='plan'?'table':'plan';render();});
+  document.getElementById('openSeat').addEventListener('click',function(){view='plan';render();show(seat);});
+  document.getElementById('closeSeat').addEventListener('click',function(){show(card);});
+  render();
+
   document.getElementById('openMenu').addEventListener('click',function(){show(menu);});
   document.getElementById('closeMenu').addEventListener('click',function(){show(card);});
   document.getElementById('replay').addEventListener('click',function(){env.classList.remove('opening');show(env);});
