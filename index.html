@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2c5a3d">
+<title>Invitation au mariage de Moïse &amp; Christelle</title>
+<meta property="og:title" content="Invitation au mariage de Moïse &amp; Christelle">
+<meta property="og:description" content="Vous êtes invités. Appuyez sur le sceau pour ouvrir l'enveloppe.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&display=swap">
+<style>
+html,body{margin:0;height:100%;background:#1d3a29;overflow:hidden}
+button{font-family:inherit}
+#stage{position:absolute;left:50%;top:50%;width:390px;height:844px;transform-origin:0 0;overflow:hidden;background:#f4ece0;font-family:'Cormorant Garamond',Georgia,serif;color:#5a3a12}
+.screen{position:absolute;inset:0}
+.hidden{display:none !important}
+@keyframes pulse{0%{box-shadow:0 8px 18px rgba(90,20,25,.45),0 0 0 0 rgba(168,40,48,.45)}70%{box-shadow:0 8px 18px rgba(90,20,25,.45),0 0 0 22px rgba(168,40,48,0)}100%{box-shadow:0 8px 18px rgba(90,20,25,.45),0 0 0 0 rgba(168,40,48,0)}}
+@keyframes rise{from{opacity:0;transform:translateY(28px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.fade{animation:fadeIn .6s ease both}
+.cardwrap{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+#env{background:radial-gradient(ellipse at 50% 30%,#5f8f6c 0%,#2c5a3d 100%);perspective:1200px}
+.flap{position:absolute;left:0;top:0;width:390px;height:470px;transform-origin:50% 0}
+.seal{position:absolute;left:139px;top:364px;width:112px;height:112px;border:none;padding:0;cursor:pointer;border-radius:50% 47% 52% 48% / 48% 52% 47% 51%;background:radial-gradient(circle at 35% 30%,#d9454f 0%,#a5222d 45%,#6f1019 100%);animation:pulse 2.4s ease-out infinite;-webkit-tap-highlight-color:transparent}
+.hint{position:absolute;left:0;right:0;top:500px;text-align:center;font-size:15px;font-style:italic;color:#f1e3b8}
+#env.opening{opacity:0;transition:opacity .5s ease .9s}
+#env.opening .flap{transform:rotateX(180deg);transition:transform 1s cubic-bezier(.5,0,.2,1) .15s}
+#env.opening .seal{opacity:0;transform:scale(1.25);transition:opacity .4s ease,transform .4s ease;animation:none}
+#env.opening .hint{opacity:0;transition:opacity .2s}
+.paper{background:radial-gradient(ellipse at 50% 20%,#fcf8f0 0%,#f2e8d8 100%)}
+.lbtn{position:absolute;left:0;right:0;bottom:0;margin:0 auto;width:220px;height:44px;background:none;border:none;cursor:pointer;font-size:16px;font-style:italic;color:#6b4a14;text-decoration:underline}
+.num{font-size:30px;font-weight:600;line-height:1;color:#5a3a12;font-variant-numeric:tabular-nums}
+.lab{margin-top:5px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#6b4a14}
+.item{padding:18px 0;border-bottom:1px solid #dcc58d;font-size:24px;font-weight:600;color:#5a3a12}
+@media (prefers-reduced-motion: reduce){.seal,.cardwrap,.fade{animation:none !important}}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<div id="menu" class="screen paper fade hidden">
+<div class="cardwrap" style="position:absolute;left:28px;top:44px;width:334px;height:700px;box-sizing:border-box;border-radius:10px;border:2px solid #c9a24e;padding:8px">
+<div style="width:100%;height:100%;box-sizing:border-box;border-radius:6px;border:1px solid #d8bb77;background:linear-gradient(180deg,#fbf3dc 0%,#f6e8bf 100%);display:flex;flex-direction:column;align-items:center;text-align:center;padding:48px 28px 0">
+<div style="font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:#6b4a14">Le repas de la réception</div>
+<h1 style="margin:10px 0 0;font-family:'Great Vibes',cursive;font-weight:400;font-size:64px;line-height:1.1;color:#7a4e12">Au menu</h1>
+<div style="margin-top:14px;width:64px;height:1px;background:#c9a24e"></div>
+<div style="margin-top:28px;width:100%;display:flex;flex-direction:column">
+<div class="item">Une entrée au choix</div>
+<div class="item">Quatre plats de résistance</div>
+<div class="item">Un dessert</div>
+<div class="item">Jus naturels</div>
+<div class="item">Wedding cake à deux niveaux</div>
+<div class="item" style="border-bottom:none">Buffet décoré</div>
+</div>
+</div>
+</div>
+<button id="closeMenu" class="lbtn">Retour à l'invitation</button>
+</div>
+
+<div id="env" class="screen">
+<svg width="390" height="844" viewBox="0 0 390 844" aria-hidden="true" style="position:absolute;inset:0">
+<line x1="0" y1="844" x2="195" y2="420" stroke="#9cc3a5" stroke-width="1.5"/>
+<line x1="390" y1="844" x2="195" y2="420" stroke="#9cc3a5" stroke-width="1.5"/>
+<rect x="18" y="18" width="354" height="808" rx="4" fill="none" stroke="#c9a24e" stroke-opacity=".7" stroke-width="1"/>
+</svg>
+<div style="position:absolute;left:0;right:0;top:600px;text-align:center">
+<div style="font-size:13px;letter-spacing:.32em;text-transform:uppercase;color:#f1e3b8">Vous êtes invités</div>
+<div style="margin-top:10px;font-family:'Great Vibes',cursive;font-size:34px;color:#f3d98a;line-height:1.1">Moïse &amp; Christelle</div>
+</div>
+<div class="flap">
+<svg width="390" height="470" viewBox="0 0 390 470" aria-hidden="true" style="filter:drop-shadow(0 10px 12px rgba(0,0,0,.25))">
+<defs><linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4d7f5b"/><stop offset="1" stop-color="#3a6a48"/></linearGradient></defs>
+<polygon points="0,0 390,0 195,420" fill="url(#fl)" stroke="#c9a24e" stroke-width="1.5"/>
+<polygon points="22,10 368,10 195,386" fill="none" stroke="#d8bb77" stroke-opacity=".6" stroke-width="1"/>
+</svg>
+</div>
+<button id="seal" class="seal" aria-label="Ouvrir l'invitation">
+<span style="position:absolute;inset:12px;border-radius:50%;border:1.5px solid rgba(240,200,110,.65);display:flex;align-items:center;justify-content:center;font-family:'Great Vibes',cursive;font-size:31px;color:#f0cd78;line-height:1">M&amp;C</span>
+</button>
+<div class="hint">Appuyez sur le sceau</div>
+</div>
+
+<div id="card" class="screen paper fade hidden">
+<div class="cardwrap" style="position:absolute;left:36px;top:44px;width:318px;height:700px;box-sizing:border-box;border-radius:159px 159px 10px 10px;border:2px solid #c9a24e;padding:8px">
+<div style="position:relative;width:100%;height:100%;box-sizing:border-box;border-radius:151px 151px 6px 6px;border:1px solid #d8bb77;overflow:hidden;background:linear-gradient(180deg,#fbf3dc 0%,#f6e8bf 48%,#dfe5c4 100%);display:flex;flex-direction:column;align-items:center;text-align:center;padding:112px 24px 0">
+<div style="font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:#6b4a14;line-height:1.7">Nous avons la joie<br>de vous inviter au mariage de</div>
+<div style="margin-top:14px;font-family:'Great Vibes',cursive;font-size:58px;line-height:1.1;color:#7a4e12">Moïse</div>
+<div style="font-family:'Great Vibes',cursive;font-size:34px;line-height:1;color:#a8802e">&amp;</div>
+<div style="font-family:'Great Vibes',cursive;font-size:58px;line-height:1.1;color:#7a4e12">Christelle</div>
+<div style="margin-top:20px;width:64px;height:1px;background:#c9a24e"></div>
+<div style="margin-top:16px;font-size:24px;font-weight:600;letter-spacing:.14em;color:#5a3a12">23 · 04 · 2027</div>
+<div style="margin-top:8px;font-size:17px;line-height:1.4;color:#6b4a14">Espace Yopougon<br>Abidjan, Côte d'Ivoire</div>
+<div style="margin-top:20px;font-size:15px;font-style:italic;color:#6b4a14">Rendez-vous dans</div>
+<div style="margin-top:8px;display:flex;gap:10px;justify-content:center">
+<div style="min-width:54px"><div class="num" id="cdD">0</div><div class="lab">Jours</div></div>
+<div style="min-width:54px"><div class="num" id="cdH">00</div><div class="lab">Heures</div></div>
+<div style="min-width:54px"><div class="num" id="cdM">00</div><div class="lab">Min</div></div>
+<div style="min-width:54px"><div class="num" id="cdS">00</div><div class="lab">Sec</div></div>
+</div>
+<svg width="316" height="170" viewBox="0 0 316 170" aria-hidden="true" style="position:absolute;left:0;bottom:0">
+<g fill="#86a068">
+<path d="M10 150 C20 120 50 112 66 120 C58 140 34 154 10 150Z"/>
+<path d="M60 160 C70 134 100 122 120 130 C110 150 88 166 60 160Z"/>
+<path d="M306 150 C296 120 266 112 250 120 C258 140 282 154 306 150Z"/>
+<path d="M256 160 C246 134 216 124 198 132 C208 152 230 166 256 160Z"/>
+<path d="M120 170 C128 150 150 146 160 152 C154 166 136 172 120 170Z" fill="#9bb37d"/>
+<path d="M196 170 C188 150 166 146 156 152 C162 166 180 172 196 170Z" fill="#9bb37d"/>
+</g>
+<g>
+<circle cx="46" cy="136" r="26" fill="#eaa9a6"/><circle cx="46" cy="136" r="18" fill="#dd7f84"/><circle cx="46" cy="136" r="10" fill="#c5566a"/><circle cx="46" cy="136" r="4" fill="#a43a50"/>
+<circle cx="98" cy="154" r="18" fill="#f1c3bd"/><circle cx="98" cy="154" r="11" fill="#e69a9c"/><circle cx="98" cy="154" r="5" fill="#cf6a78"/>
+<circle cx="270" cy="136" r="26" fill="#eaa9a6"/><circle cx="270" cy="136" r="18" fill="#dd7f84"/><circle cx="270" cy="136" r="10" fill="#c5566a"/><circle cx="270" cy="136" r="4" fill="#a43a50"/>
+<circle cx="218" cy="154" r="18" fill="#f1c3bd"/><circle cx="218" cy="154" r="11" fill="#e69a9c"/><circle cx="218" cy="154" r="5" fill="#cf6a78"/>
+<circle cx="158" cy="160" r="12" fill="#f6e2c0"/><circle cx="158" cy="160" r="6" fill="#e8c27a"/>
+</g>
+</svg>
+</div>
+</div>
+<button id="openMenu" style="position:absolute;left:95px;bottom:48px;width:200px;height:44px;border:none;border-radius:22px;background:#7a4e12;color:#fdf6e6;cursor:pointer;font-size:17px;font-weight:600;letter-spacing:.08em">Découvrir le menu</button>
+<button id="replay" class="lbtn" style="width:200px">Revoir l'enveloppe</button>
+</div>
+
+</div>
+<script>
+(function(){
+  var stage=document.getElementById('stage');
+  function fit(){
+    var w=window.innerWidth,h=window.innerHeight;
+    var k=Math.min(w/390,h/844);
+    stage.style.transform='scale('+k+') translate(-50%,-50%)';
+  }
+  fit();
+  window.addEventListener('resize',fit);
+
+  var env=document.getElementById('env'),card=document.getElementById('card'),menu=document.getElementById('menu');
+  function show(which){
+    [env,card,menu].forEach(function(el){ el.classList.toggle('hidden',el!==which); });
+  }
+  var busy=false;
+  document.getElementById('seal').addEventListener('click',function(){
+    if(busy)return; busy=true;
+    var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduce){busy=false;show(card);return;}
+    env.classList.add('opening');
+    setTimeout(function(){busy=false;show(card);},1400);
+  });
+  document.getElementById('openMenu').addEventListener('click',function(){show(menu);});
+  document.getElementById('closeMenu').addEventListener('click',function(){show(card);});
+  document.getElementById('replay').addEventListener('click',function(){env.classList.remove('opening');show(env);});
+
+  var target=new Date(2027,3,23,0,0,0).getTime();
+  function pad(n){return n<10?'0'+n:''+n;}
+  function tick(){
+    var sec=Math.floor(Math.max(0,target-Date.now())/1000);
+    document.getElementById('cdD').textContent=''+Math.floor(sec/86400);
+    document.getElementById('cdH').textContent=pad(Math.floor(sec%86400/3600));
+    document.getElementById('cdM').textContent=pad(Math.floor(sec%3600/60));
+    document.getElementById('cdS').textContent=pad(sec%60);
+  }
+  tick(); setInterval(tick,1000);
+})();
+</script>
+</body>
+</html>
